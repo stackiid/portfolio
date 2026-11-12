@@ -9,6 +9,34 @@
 
 const certifications = [
   {
+    name: "Coding Interview Preparation",
+    institute: "Meta",
+    date: "November 09, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-coding-interview-preparation.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Start Writing Prompts like a Pro",
+    institute: "Google",
+    date: "November 08, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-writing-prompts-like-a-pro.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Front-End Developer Capstone",
+    institute: "Meta",
+    date: "November 05, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-front-end-developer-capstone.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Principles of UXUI Design",
+    institute: "Meta",
+    date: "November 04, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-principles-of-uxui-design.webp`,
+    imageSize: [1280, 989],
+  },
+  {
     name: "Introduction to Front-End Development",
     institute: "Meta",
     date: "October 16, 2026",
