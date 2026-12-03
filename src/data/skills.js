@@ -1,11 +1,10 @@
 // =========================================================
 //               SKILLS - Categorized Tabbed
 // ---------------------------------------------------------
-// Edit this file to add, remove, or rename skill categories
-// and the skills within them.
+// Edit this file to add, remove, or rename skill categories.
 // Each object must have:
-//   category: string        - the tab label
-//   icon:     string        - Font Awesome class for the tab
+//   category: string
+//   icon:     string
 //   skills:   Array<{ name: string }>
 // =========================================================
 
@@ -29,7 +28,7 @@ const skillCategories = [
       { name: "Tailwind CSS" },
       { name: "Bootstrap" },
       { name: "Responsive Web Design" },
-      { name: "HTML5 & CSS3" },
+      { name: "HTML5 and CSS3" },
       { name: "JavaScript (ES6+)" },
     ],
   },
@@ -51,8 +50,16 @@ const skillCategories = [
       { name: "Problem Solving" },
       { name: "Python" },
       { name: "C++" },
-      { name: "Data Structures" },
-      { name: "Algorithms" },
+      { name: "Data Structures and Algorithms" },
+    ],
+  },
+  {
+    category: "Security",
+    icon: "fa-solid fa-shield-halved",
+    skills: [
+      { name: "Information Security" },
+      { name: "Cybersecurity" },
+      { name: "Risk Assessment" },
     ],
   },
   {

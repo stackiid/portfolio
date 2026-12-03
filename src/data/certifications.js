@@ -9,6 +9,55 @@
 
 const certifications = [
   {
+    name: "Build Wireframes and Low-Fidelity Prototypes",
+    institute: "Google",
+    date: "December 02, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-build-wireframes-and-low-fidelity-prototypes.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Start the UX Design Process: Empathize, Define, and Ideate",
+    institute: "Google",
+    date: "December 02, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-the-ux-design-process- empathize-define-and-ideate.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Information Security and Fundamentals",
+    institute: "Ec-Council",
+    date: "November 25, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/ec-council-information-security-fundamentals.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Meta Front-End Developer Professional Certificate",
+    institute: "Meta",
+    date: "November 22, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-front-end-developer.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Advanced React",
+    institute: "Meta",
+    date: "November 22, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-advanced-react.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "UI/UX & Webflow",
+    institute: "DigiSkills.pk",
+    date: "November 18, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/digiskills-uix-and-webflow.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Full Stack Development with MERN",
+    institute: "DigiSkills.pk",
+    date: "November 18, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/digiskills-full-stack-development-with-mern.webp`,
+    imageSize: [1280, 989],
+  },
+  {
     name: "Coding Interview Preparation",
     institute: "Meta",
     date: "November 09, 2026",
