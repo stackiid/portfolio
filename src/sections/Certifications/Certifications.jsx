@@ -103,13 +103,15 @@ function CertCarousel({ certs, pageSize, columnsClass, onOpen }) {
         aria-label="Certifications, scrollable"
         tabIndex={0}
         onKeyDown={handleKeyDown}
-        className="no-scrollbar flex items-stretch overflow-x-auto scroll-smooth snap-x snap-mandatory py-3"
+        // items-start: each page keeps its natural height. Stretching pages to
+        // the tallest one made a lone card on a short last page balloon to fill it.
+        className="no-scrollbar flex items-start overflow-x-auto scroll-smooth snap-x snap-mandatory py-3"
       >
         {pages.map((page) => (
           <div
             key={page[0].name}
             data-carousel-item
-            className={`grid w-full flex-shrink-0 snap-start auto-rows-fr content-start gap-4 ${columnsClass}`}
+            className={`grid w-full flex-shrink-0 snap-start auto-rows-fr gap-4 ${columnsClass}`}
           >
             {page.map((cert) => (
               <CertCard key={cert.name} cert={cert} onOpen={onOpen} />
