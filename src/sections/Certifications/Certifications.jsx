@@ -2,6 +2,9 @@ import { useMemo, useRef, useState } from "react";
 import certifications from "../../data/certifications.js";
 import SectionHeading from "../../components/common/SectionHeading.jsx";
 import DocumentModal from "../../components/common/DocumentModal.jsx";
+import CarouselArrows from "../../components/common/CarouselArrows.jsx";
+import useCarousel from "../../hooks/useCarousel.js";
+import useMediaQuery from "../../hooks/useMediaQuery.js";
 import useScrollReveal from "../../hooks/useScrollReveal.js";
 
 // =========================================================
@@ -11,7 +14,14 @@ import useScrollReveal from "../../hooks/useScrollReveal.js";
 // derived from src/data/certifications.js:
 //   - primary category tabs (by `type`; empty ones are hidden)
 //   - organization pills + counts (per selected category)
-//   - the responsive certificate card grid
+//   - the certificate cards
+// Layout (same breakpoints as the original section):
+//   below sm (640px)  : carousel, 2 cards per page (one above the
+//                       other), no auto-advance timer
+//   sm to below xl    : responsive grid
+//   xl (1280px) and up: carousel, 8 cards per page (4 on the top
+//                       row, 4 directly beneath), one page per
+//                       arrow press / arrow key
 // Clicking a card opens the shared DocumentModal.
 // =========================================================
 
@@ -23,8 +33,11 @@ const CATEGORY_DEFS = [
   { type: "specialization", label: "Specializations" },
 ];
 
-function CertCard({ cert, onOpen }) {
-  const ref = useScrollReveal();
+const MOBILE_PAGE_SIZE = 2;
+const DESKTOP_PAGE_SIZE = 8;
+
+function CertCard({ cert, onOpen, delay }) {
+  const ref = useScrollReveal({ delay });
   const issued = Boolean(cert.image);
 
   return (
@@ -61,11 +74,69 @@ function CertCard({ cert, onOpen }) {
   );
 }
 
+// One carousel "page" is a block of cards as wide as the track, laid out in
+// rows. Arrows/keys scroll exactly one page. It is mounted with a `key` that
+// changes with the active filters, so every filter change starts a fresh
+// carousel at page one with freshly measured arrow state.
+function CertCarousel({ certs, pageSize, columnsClass, onOpen }) {
+  const { trackRef, canPrev, canNext, scrollPrev, scrollNext, handleKeyDown } =
+    useCarousel({
+      itemSelector: "[data-carousel-item]",
+      // Pages sit edge to edge, so one step is exactly one page width.
+      gap: 0,
+      // No autoAdvanceMs: certifications never auto-advance.
+    });
+
+  const pages = useMemo(() => {
+    const result = [];
+    for (let i = 0; i < certs.length; i += pageSize) {
+      result.push(certs.slice(i, i + pageSize));
+    }
+    return result;
+  }, [certs, pageSize]);
+
+  return (
+    <div className="relative mt-8">
+      <div
+        ref={trackRef}
+        role="region"
+        aria-label="Certifications, scrollable"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        className="no-scrollbar flex items-stretch overflow-x-auto scroll-smooth snap-x snap-mandatory py-3"
+      >
+        {pages.map((page) => (
+          <div
+            key={page[0].name}
+            data-carousel-item
+            className={`grid w-full flex-shrink-0 snap-start auto-rows-fr content-start gap-4 ${columnsClass}`}
+          >
+            {page.map((cert) => (
+              <CertCard key={cert.name} cert={cert} onOpen={onOpen} />
+            ))}
+          </div>
+        ))}
+      </div>
+      {pages.length > 1 && (
+        <CarouselArrows
+          canPrev={canPrev}
+          canNext={canNext}
+          onPrev={scrollPrev}
+          onNext={scrollNext}
+          label="certifications"
+        />
+      )}
+    </div>
+  );
+}
+
 export default function Certifications() {
   const [activeType, setActiveType] = useState(CATEGORY_DEFS[0].type);
   const [activeOrg, setActiveOrg] = useState(ALL);
   const [activeDoc, setActiveDoc] = useState(null);
   const tabRefs = useRef([]);
+  const isMobile = useMediaQuery("(max-width: 639px)");
+  const isDesktop = useMediaQuery("(min-width: 1280px)");
 
   // Categories that actually contain certificates, with counts.
   const categories = useMemo(
@@ -223,15 +294,26 @@ export default function Certifications() {
                 {visibleCerts.length === 1 ? "certificate" : "certificates"}
               </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-                {visibleCerts.map((cert) => (
-                  <CertCard
-                    key={`${currentType}-${activeOrg}-${cert.name}`}
-                    cert={cert}
-                    onOpen={openCert}
-                  />
-                ))}
-              </div>
+              {isMobile || isDesktop ? (
+                <CertCarousel
+                  key={`${currentType}-${activeOrg}-${isMobile ? "m" : "d"}`}
+                  certs={visibleCerts}
+                  pageSize={isMobile ? MOBILE_PAGE_SIZE : DESKTOP_PAGE_SIZE}
+                  columnsClass={isMobile ? "grid-cols-1" : "grid-cols-4"}
+                  onOpen={openCert}
+                />
+              ) : (
+                <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
+                  {visibleCerts.map((cert, i) => (
+                    <CertCard
+                      key={`${currentType}-${activeOrg}-${cert.name}`}
+                      cert={cert}
+                      delay={(i % 3) * 100}
+                      onOpen={openCert}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </>
         )}
