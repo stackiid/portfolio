@@ -1,49 +1,51 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import certifications from "../../data/certifications.js";
 import SectionHeading from "../../components/common/SectionHeading.jsx";
 import DocumentModal from "../../components/common/DocumentModal.jsx";
-import CarouselArrows from "../../components/common/CarouselArrows.jsx";
-import useCarousel from "../../hooks/useCarousel.js";
-import useMediaQuery from "../../hooks/useMediaQuery.js";
 import useScrollReveal from "../../hooks/useScrollReveal.js";
-import { prefersReducedMotion } from "../../utils/motion.js";
 
-// Desktop carousel: four cards are visible, and each arrow press /
-// arrow key moves a full page, so four new certificates replace the four shown.
+// =========================================================
+//                      Certifications
+// ---------------------------------------------------------
+// Coursera-style credential browser. Everything shown here is
+// derived from src/data/certifications.js:
+//   - primary category tabs (by `type`; empty ones are hidden)
+//   - organization pills + counts (per selected category)
+//   - the responsive certificate card grid
+// Clicking a card opens the shared DocumentModal.
+// =========================================================
 
-const DESKTOP_GAP = 16;
-const DESKTOP_PAGE_SIZE = 4;
+const ALL = "All";
 
-function CertCard({ cert, delay, onOpen, carousel, desktopCarousel }) {
-  const ref = useScrollReveal({ delay });
+// Display order and labels for the `type` values in the data file.
+const CATEGORY_DEFS = [
+  { type: "course", label: "Courses" },
+  { type: "specialization", label: "Specializations" },
+];
+
+function CertCard({ cert, onOpen }) {
+  const ref = useScrollReveal();
+  const issued = Boolean(cert.image);
 
   return (
     <button
       ref={ref}
-      data-carousel-item
+      type="button"
       onClick={() => onOpen(cert)}
-      className={`flex flex-col items-start gap-3 rounded-2xl border border-ink/8 bg-white/70 p-5 text-left opacity-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft ${
-        carousel ? "w-[calc(100vw_-_3rem)] flex-shrink-0 snap-center" : ""
-      } ${
-        // Four equal cards per viewport: (track width - 3 gaps) / 4.
-        // Derived from the track so it adapts to the container width.
-        desktopCarousel
-          ? "w-[calc((100%_-_3_*_1rem)_/_4)] flex-shrink-0 snap-start"
-          : ""
-      }`}
+      className="flex h-full flex-col items-start gap-3 rounded-2xl border border-ink/8 bg-white/70 p-5 text-left opacity-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-teal-light text-teal">
+      <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-teal-light text-teal">
         <i className="fa-solid fa-certificate" aria-hidden="true" />
       </div>
-      <div>
-        <h3 className="font-display text-sm font-bold leading-snug text-ink">
+      <div className="min-w-0">
+        <h3 className="break-words font-display text-sm font-bold leading-snug text-ink">
           {cert.name}
         </h3>
         <p className="mt-1 text-xs font-semibold text-teal">{cert.institute}</p>
         <p className="text-xs text-ink-faint">{cert.date}</p>
       </div>
       <span className="mt-auto inline-flex items-center gap-1.5 text-xs font-semibold text-mango-dark">
-        {cert.image ? (
+        {issued ? (
           <>
             View credential
             <i
@@ -59,53 +61,69 @@ function CertCard({ cert, delay, onOpen, carousel, desktopCarousel }) {
   );
 }
 
-// =========================================================
-//                      Certifications
-// ---------------------------------------------------------
-// Small screens: horizontal auto-advancing carousel (keeps the
-// section from becoming excessively tall as certifications are
-// added). sm up to below xl: original grid - unaffected.
-// xl (1280px) and up: single-row carousel showing four cards at
-// once, advancing four cards per arrow press.
-// =========================================================
-
 export default function Certifications() {
+  const [activeType, setActiveType] = useState(CATEGORY_DEFS[0].type);
+  const [activeOrg, setActiveOrg] = useState(ALL);
   const [activeDoc, setActiveDoc] = useState(null);
-  const isMobile = useMediaQuery("(max-width: 639px)");
-  const isDesktop = useMediaQuery("(min-width: 1280px)");
-  const { trackRef, canPrev, canNext, scrollPrev, scrollNext, handleKeyDown } =
-    useCarousel({
-      itemSelector: "[data-carousel-item]",
-      // Desktop track uses gap-4 (16px); the hook's step must match it.
-      gap: isDesktop ? DESKTOP_GAP : 24,
-      autoAdvanceMs: isMobile ? 5000 : 0,
-    });
+  const tabRefs = useRef([]);
 
-  // Desktop paging: snap to the nearest card, then move one page of cards, clamped
-  // to the start/end of the track. Computing from the nearest card index
-  // (not the raw scroll position) keeps rapid clicks from drifting.
-  function scrollDesktopPage(direction) {
-    const el = trackRef.current;
-    const item = el?.querySelector("[data-carousel-item]");
-    if (!el || !item) return;
-    const step = item.getBoundingClientRect().width + DESKTOP_GAP;
-    const index = Math.round(el.scrollLeft / step);
-    const maxLeft = el.scrollWidth - el.clientWidth;
-    const left = Math.min(
-      Math.max((index + direction * DESKTOP_PAGE_SIZE) * step, 0),
-      maxLeft,
+  // Categories that actually contain certificates, with counts.
+  const categories = useMemo(
+    () =>
+      CATEGORY_DEFS.map((def) => ({
+        ...def,
+        count: certifications.filter((c) => c.type === def.type).length,
+      })).filter((def) => def.count > 0),
+    [],
+  );
+
+  // If the default category is empty/hidden, fall back to the first visible one.
+  const currentCategory =
+    categories.find((c) => c.type === activeType) ?? categories[0];
+  const currentType = currentCategory?.type;
+
+  // Certificates in the selected category, plus organizations (in
+  // first-appearance order) with their counts.
+  const { categoryCerts, organizations } = useMemo(() => {
+    const inCategory = certifications.filter((c) => c.type === currentType);
+    const counts = new Map();
+    inCategory.forEach((c) =>
+      counts.set(c.institute, (counts.get(c.institute) ?? 0) + 1),
     );
-    el.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    return {
+      categoryCerts: inCategory,
+      organizations: [
+        { name: ALL, count: inCategory.length },
+        ...Array.from(counts, ([name, count]) => ({ name, count })),
+      ],
+    };
+  }, [currentType]);
+
+  const visibleCerts = useMemo(
+    () =>
+      activeOrg === ALL
+        ? categoryCerts
+        : categoryCerts.filter((c) => c.institute === activeOrg),
+    [categoryCerts, activeOrg],
+  );
+
+  function selectCategory(type) {
+    setActiveType(type);
+    setActiveOrg(ALL);
   }
 
-  function handleDesktopKeyDown(e) {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      scrollDesktopPage(1);
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      scrollDesktopPage(-1);
-    }
+  function handleTabKeyDown(e) {
+    const last = categories.length - 1;
+    const index = categories.findIndex((c) => c.type === currentType);
+    let next = null;
+    if (e.key === "ArrowRight") next = index === last ? 0 : index + 1;
+    else if (e.key === "ArrowLeft") next = index === 0 ? last : index - 1;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = last;
+    if (next === null) return;
+    e.preventDefault();
+    selectCategory(categories[next].type);
+    tabRefs.current[next]?.focus();
   }
 
   function openCert(cert) {
@@ -117,6 +135,10 @@ export default function Certifications() {
     });
   }
 
+  function closeDoc() {
+    setActiveDoc(null);
+  }
+
   return (
     <section id="certifications" className="section-y">
       <div className="container-custom">
@@ -126,75 +148,96 @@ export default function Certifications() {
           description="Real, issued certificates - click any card to view the document."
         />
 
-        {isMobile ? (
-          <div className="relative mt-10">
+        {currentCategory && (
+          <>
             <div
-              ref={trackRef}
-              role="region"
-              aria-label="Certifications, scrollable"
-              tabIndex={0}
-              onKeyDown={handleKeyDown}
-              className="no-scrollbar flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2"
+              role="tablist"
+              aria-label="Certification categories"
+              onKeyDown={handleTabKeyDown}
+              className="mt-10 flex flex-wrap gap-2"
             >
-              {certifications.map((cert) => (
-                <CertCard
-                  key={cert.name}
-                  cert={cert}
-                  onOpen={openCert}
-                  carousel
-                />
-              ))}
+              {categories.map((cat, i) => {
+                const selected = cat.type === currentType;
+                return (
+                  <button
+                    key={cat.type}
+                    ref={(el) => (tabRefs.current[i] = el)}
+                    type="button"
+                    role="tab"
+                    id={`certifications-tab-${cat.type}`}
+                    aria-selected={selected}
+                    aria-controls={`certifications-panel-${cat.type}`}
+                    tabIndex={selected ? 0 : -1}
+                    onClick={() => selectCategory(cat.type)}
+                    className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 motion-reduce:transition-none ${
+                      selected
+                        ? "bg-teal text-cream shadow-soft"
+                        : "bg-white/70 text-ink-soft hover:text-teal"
+                    }`}
+                  >
+                    {cat.label}
+                    <span
+                      className={`text-xs font-medium ${
+                        selected ? "text-cream/80" : "text-ink-faint"
+                      }`}
+                    >
+                      ({cat.count})
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <CarouselArrows
-              canPrev={canPrev}
-              canNext={canNext}
-              onPrev={scrollPrev}
-              onNext={scrollNext}
-              label="certification"
-            />
-          </div>
-        ) : isDesktop ? (
-          <div className="relative mt-10">
+
             <div
-              ref={trackRef}
-              role="region"
-              aria-label="Certifications, scrollable"
-              tabIndex={0}
-              onKeyDown={handleDesktopKeyDown}
-              className="no-scrollbar flex items-stretch gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3"
+              role="tabpanel"
+              id={`certifications-panel-${currentType}`}
+              aria-labelledby={`certifications-tab-${currentType}`}
             >
-              {certifications.map((cert) => (
-                <CertCard
-                  key={cert.name}
-                  cert={cert}
-                  onOpen={openCert}
-                  desktopCarousel
-                />
-              ))}
+              <div
+                role="group"
+                aria-label={`Filter ${currentCategory.label} by organization`}
+                className="mt-5 flex flex-wrap gap-2"
+              >
+                {organizations.map((org) => {
+                  const selected = org.name === activeOrg;
+                  return (
+                    <button
+                      key={org.name}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setActiveOrg(org.name)}
+                      className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all duration-300 motion-reduce:transition-none ${
+                        selected
+                          ? "border-teal bg-teal text-cream shadow-soft"
+                          : "border-ink/10 bg-white/70 text-ink-soft hover:border-teal/40 hover:text-teal"
+                      }`}
+                    >
+                      {org.name} ({org.count})
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="sr-only" role="status" aria-live="polite">
+                Showing {visibleCerts.length}{" "}
+                {visibleCerts.length === 1 ? "certificate" : "certificates"}
+              </p>
+
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                {visibleCerts.map((cert) => (
+                  <CertCard
+                    key={`${currentType}-${activeOrg}-${cert.name}`}
+                    cert={cert}
+                    onOpen={openCert}
+                  />
+                ))}
+              </div>
             </div>
-            <CarouselArrows
-              canPrev={canPrev}
-              canNext={canNext}
-              onPrev={() => scrollDesktopPage(-1)}
-              onNext={() => scrollDesktopPage(1)}
-              label="certification"
-            />
-          </div>
-        ) : (
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {certifications.map((cert, i) => (
-              <CertCard
-                key={cert.name}
-                cert={cert}
-                delay={(i % 3) * 100}
-                onOpen={openCert}
-              />
-            ))}
-          </div>
+          </>
         )}
       </div>
 
-      <DocumentModal document={activeDoc} onClose={() => setActiveDoc(null)} />
+      <DocumentModal document={activeDoc} onClose={closeDoc} />
     </section>
   );
 }
