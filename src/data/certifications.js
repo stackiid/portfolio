@@ -13,6 +13,32 @@
 
 const certifications = [
   {
+    name: "Build Dynamic User Interfaces (UI) for Websites",
+    institute: "Google",
+    type: "course",
+    date: "December 05, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-build-dynamic-user-interfaces-ui-for-websites.webp`,
+    imageSize: [1280, 989],
+  },
+
+  {
+    name: "Create High-Fidelity Designs and Prototypes in Figma",
+    institute: "Google",
+    type: "course",
+    date: "December 05, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-create-high-fidelity-designs-and-prototypes-in-figma.webp`,
+    imageSize: [1280, 989],
+  },
+
+  {
+    name: "Conduct UX Research and Test Early Concepts",
+    institute: "Google",
+    type: "course",
+    date: "December 04, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-conduct-ux-research-and-test-early-concepts.webp`,
+    imageSize: [1280, 989],
+  },
+  {
     name: "Build Wireframes and Low-Fidelity Prototypes",
     institute: "Google",
     type: "course",
@@ -25,7 +51,7 @@ const certifications = [
     institute: "Google",
     type: "course",
     date: "December 02, 2026",
-    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-the-ux-design-process- empathize-define-and-ideate.webp`,
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-the-ux-design-process-empathize-define-and-ideate.webp`,
     imageSize: [1280, 989],
   },
   {
