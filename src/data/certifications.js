@@ -13,6 +13,30 @@
 
 const certifications = [
   {
+    name: "Google UX Design Professional Certificate",
+    institute: "Google",
+    type: "specialization",
+    date: "December 07, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-google-ux-design-professional-certificate.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Accelerate Your Job Search with AI",
+    institute: "Google",
+    type: "course",
+    date: "December 07, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-accelerate-your-job-search-with-ai.webp`,
+    imageSize: [1280, 989],
+  },
+  {
+    name: "Design a User Experience for Social Good & Prepare for Jobs",
+    institute: "Google",
+    type: "course",
+    date: "December 07, 2026",
+    image: `${import.meta.env.BASE_URL}assets/images/credentials/google-design-a-user-experience-for-social-good-&-prepare-for-jobs.webp`,
+    imageSize: [1280, 989],
+  },
+  {
     name: "Build Dynamic User Interfaces (UI) for Websites",
     institute: "Google",
     type: "course",
@@ -20,7 +44,6 @@ const certifications = [
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-build-dynamic-user-interfaces-ui-for-websites.webp`,
     imageSize: [1280, 989],
   },
-
   {
     name: "Create High-Fidelity Designs and Prototypes in Figma",
     institute: "Google",
@@ -29,7 +52,6 @@ const certifications = [
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-create-high-fidelity-designs-and-prototypes-in-figma.webp`,
     imageSize: [1280, 989],
   },
-
   {
     name: "Conduct UX Research and Test Early Concepts",
     institute: "Google",
