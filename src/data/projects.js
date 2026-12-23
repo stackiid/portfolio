@@ -8,6 +8,18 @@ const img = (name) =>
 const projects = [
   {
     id: 1,
+    title: "Chat Reconstructor",
+    description:
+      "A privacy-first tool that reconstructs exported WhatsApp chats from ZIP and TXT files, with media playback, advanced search, analytics, redaction and HD screenshot exports. All chat processing happens locally.",
+    image: img("chat-reconstructor.webp"),
+    liveEnabled: true,
+    liveUrl: "https://warecon.netlify.app/",
+    repoEnabled: true,
+    repoUrl: "https://github.com/stackiid/whatsapp-export-reconstructor",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "JSZip"],
+  },
+  {
+    id: 2,
     title: "Study Station",
     description:
       "A searchable front end for 13 courses, 65 resources and 5 video channels across 8 categories, with scored global search and saved recent searches.",
@@ -26,7 +38,7 @@ const projects = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     title: "StudentHub",
     description:
       "An academic dashboard with per-student profiles, a full CRUD roster and Chart.js analytics. Every metric is derived from raw records and persists in localStorage.",
@@ -38,7 +50,7 @@ const projects = [
     tags: ["React", "Vite", "Tailwind CSS", "Chart.js", "GSAP", "Context API"],
   },
   {
-    id: 3,
+    id: 4,
     title: "Zaheer Abbas Portfolio",
     description:
       "A personal portfolio for a full-stack developer, with a diagonal-split hero, boxed section headings and a validated contact form. All content is data-driven.",
@@ -50,7 +62,7 @@ const projects = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Formspree"],
   },
   {
-    id: 4,
+    id: 5,
     title: "Muhammad Dawood Portfolio",
     description:
       "A DevOps engineer's portfolio styled like an ML model card, with YAML-style metadata and key-value section labels. Deployed through a lint, build and publish pipeline.",
@@ -69,7 +81,7 @@ const projects = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     title: "Ludo Royale",
     description:
       "A complete Ludo game with the full international rules, AI opponents, an animated 3D dice, synthesized sound and autosave. Runs entirely in the browser.",
@@ -88,7 +100,7 @@ const projects = [
     ],
   },
   {
-    id: 6,
+    id: 7,
     title: "Cashew",
     description:
       "A calm personal expense tracker with onboarding, 25 currencies, budget status, filtering and spending charts. Data never leaves the browser.",
@@ -107,7 +119,7 @@ const projects = [
     ],
   },
   {
-    id: 7,
+    id: 8,
     title: "Transport Logistic",
     description:
       "A multi-page freight company site covering services, pricing, projects, FAQ and contact, with GSAP scroll reveals, a route animation and a pricing toggle.",
@@ -119,7 +131,7 @@ const projects = [
     tags: ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "GSAP"],
   },
   {
-    id: 8,
+    id: 9,
     title: "Wildflour Bakehouse",
     description:
       "A landing page for an artisan bakery with a hero, offers, a Today's Special menu and testimonials. The mobile menu is CSS-only, with no JavaScript.",
@@ -131,7 +143,7 @@ const projects = [
     tags: ["HTML5", "CSS3", "Tailwind CSS"],
   },
   {
-    id: 9,
+    id: 10,
     title: "Greenova",
     description:
       "A marketing landing page for a renewable energy company covering solar, wind, storage and consulting. Built with plain HTML and CSS, including the mobile menu.",
@@ -143,7 +155,7 @@ const projects = [
     tags: ["HTML5", "CSS3"],
   },
   {
-    id: 10,
+    id: 11,
     title: "Insight Magazine",
     description:
       "An editorial homepage for a technology magazine with a cover-story hero, a mixed featured grid, a looping news ticker and a sidebar. Static HTML and CSS.",
