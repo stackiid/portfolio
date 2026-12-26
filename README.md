@@ -1,76 +1,260 @@
-# Ubaid Ahmad | Developer portfolio
+# Ubaid Ahmad - Portfolio
 
-[![Ubaid Ahmad, Full-Stack MERN Developer and UI/UX Designer](public/assets/images/ubaid-ahmad-social.jpg)](https://stackiid.github.io/portfolio/)
+![React](https://img.shields.io/badge/React-19-61DAFB)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4)
+![Anime.js](https://img.shields.io/badge/Anime.js-4-ED4E50)
+![License](https://img.shields.io/badge/license-All%20rights%20reserved-lightgrey)
 
-[View the portfolio](https://stackiid.github.io/portfolio/) · [Deployment](#deployment) · [Privacy](PRIVACY.md) · [Security](SECURITY.md)
+A single-page React portfolio with ten sections, a project gallery, filterable credentials and a contact form for email and WhatsApp. Most content lives in plain JavaScript files. Vite builds the site for static hosting, so it needs no backend or database.
 
-A single-page React portfolio with 11 interactive project cards, a CV viewer, filterable credentials, collaboration documents, testimonials and a contact form. The primary action is Download CV. Visitors can preview the PDF before saving it.
+## Live Demo
 
-## Run locally
+[https://stackiid.github.io/portfolio/](https://stackiid.github.io/portfolio/)
 
-Use Node.js 22.12 or newer on a supported release line and npm. The existing GitHub workflow uses Node.js 20 and requires at least 20.19 on that line.
+## Table of Contents
 
-Open a terminal in the folder that contains `package.json` and run these commands.
+- [Features](#features) · [Page Sections](#page-sections) · [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started) · [Scripts](#scripts) · [Testing](#testing)
+- [Project Structure](#project-structure) · [Updating Content](#updating-content) · [Architecture](#architecture)
+- [How Contact Works](#how-contact-works) · [Privacy and Analytics](#privacy-and-analytics)
+- [Design System](#design-system) · [Accessibility](#accessibility) · [Performance](#performance)
+- [SEO](#seo) · [Deployment](#deployment) · [Known Limitations](#known-limitations)
+- [Documentation](#documentation) · [License](#license) · [Acknowledgements](#acknowledgements)
 
-```sh
+## Features
+
+- Fixed navigation, a mobile menu and scroll indicators that highlight the active section.
+- Project cards that reveal details on hover, tap or keyboard focus. Each card has separate controls for its demo and repository links.
+- Certification tabs with Specializations first, provider filters and a document viewer.
+- A shared dialog for previewing or downloading the CV.
+- Testimonial ratings calculated from the review data, with an optional LinkedIn link for each author.
+- Contact form validation, spam controls and separate email and WhatsApp actions.
+- A custom 404 page and build settings for GitHub Pages, Netlify and Vercel.
+
+## Page Sections
+
+| Order | Section | Content |
+| --- | --- | --- |
+| 1 | Hero | Main heading, social links, experience badge and average rating |
+| 2 | About | Overview, working principles and CV options |
+| 3 | Skills | Six categories with keyboard navigation |
+| 4 | Experience | Timeline of three roles |
+| 5 | Education | Three academic records |
+| 6 | Projects | 11 project cards with descriptions, tags and links |
+| 7 | Certifications | 4 specializations and 33 courses, with 36 documents available and one pending |
+| 8 | Collaboration | Internship certificate and company link |
+| 9 | Testimonials | Five reviews with individual ratings and author links |
+| 10 | Contact | Email and WhatsApp modes with shared name and message fields |
+
+## Tech Stack
+
+| Area | Technology |
+| --- | --- |
+| Interface | React 19 and JavaScript with JSX |
+| Build | Vite 8 and the React plugin |
+| Styling | Tailwind CSS 3, PostCSS, Autoprefixer and custom CSS |
+| Animation | Anime.js 4 |
+| Fonts and icons | Local WOFF2 files and a subset of Font Awesome Free |
+| Contact | Formspree and WhatsApp deep links |
+| Analytics | Umami Cloud, disabled by default |
+| Code checks | Oxlint and the Node.js test runner |
+
+## Getting Started
+
+### Prerequisites
+
+Use npm with Node.js 22.12 or later. To match the GitHub Actions workflow, use Node.js 20.19 or later in the 20.x series. Local development needs no environment file or service account.
+
+### Installation
+
+If you downloaded the ZIP, extract it and open the `portfolio` directory containing [package.json](package.json). Skip the clone step.
+
+To start from GitHub, clone the repository.
+
+```bash
+git clone https://github.com/stackiid/portfolio.git
+cd portfolio
+```
+
+Install the dependencies from the lockfile and start the development server.
+
+```bash
 npm ci
 npm run dev
 ```
 
-Open [the local portfolio](http://localhost:5173/portfolio/) or follow the URL Vite prints if that port is busy. No environment file or account is needed to preview the site. Fonts, icons, the CV and images are local. Sending the form and visiting external links require internet access.
+Open [http://localhost:5173/portfolio/](http://localhost:5173/portfolio/) or the address Vite prints if the port is busy.
 
-## Check a release
+## Scripts
 
-```sh
-npm run lint
-npm test
-npm run build
-npm run preview
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts Vite with hot reload |
+| `npm run lint` | Checks source files, tests and configuration with Oxlint |
+| `npm test` | Runs the Node.js test suite |
+| `npm run build` | Builds for GitHub Pages under `/portfolio/` |
+| `npm run preview` | Previews the Pages build at [localhost:4173/portfolio/](http://localhost:4173/portfolio/) |
+| `npm run build:root` | Builds for a domain root at `/` |
+| `npm run preview:root` | Previews the root build at [localhost:4173/](http://localhost:4173/) |
+
+Both build commands replace `dist/`. Use the preview command that matches the most recent build.
+
+## Testing
+
+[Contact tests](tests/contact.test.js) cover field validation, input limits and WhatsApp URL encoding. [Portfolio tests](tests/portfolio.test.js) check metadata, manifest icons, local assets and the HTTPS scheme on active external links.
+
+Run `npm run lint` and `npm test` before building. Open changed external links manually to confirm the destination still works. The [release checklist](docs/DEPLOYMENT.md#release-checks) covers browser checks.
+
+## Project Structure
+
+```text
+portfolio/
+  .github/workflows/deploy.yml   GitHub Pages deployment
+  docs/                          Architecture, content, contact and deployment guides
+  public/
+    assets/                      Fonts, images and the CV PDF
+    favicon/                     SVG and PNG icons
+    robots.txt                   Crawler instructions
+    sitemap.xml                  Homepage URL
+    site.webmanifest             Site name, icons and start URL
+  src/
+    components/                  Cards, navigation, dialogs and shared controls
+    data/                        Content and public contact settings
+    hooks/                       Section tracking, carousels and responsive behavior
+    sections/                    One directory per page section
+    utils/                       Validation, analytics, images and motion
+    App.jsx                      Section order and shared state
+    main.jsx                     React entry point
+    fonts.css                    Local font and icon definitions
+    index.css                    Global styles and interactions
+  tests/                         Contact and portfolio checks
+  index.html                     Homepage and metadata
+  404.html                       Standalone error page
+  vite.config.js                 Build paths, security policy and 404 handling
+  tailwind.config.js             Design tokens
+  netlify.toml                   Netlify build and headers
+  vercel.json                    Vercel build and headers
+  package.json                   Dependencies and scripts
 ```
 
-The preview normally runs at [localhost on port 4173](http://localhost:4173/portfolio/). Open a missing path under `/portfolio/` to see the custom 404. A root-hosted site uses `npm run build:root` and `npm run preview:root`. Both build modes write to `dist/`, so preview the mode you built most recently.
+## Updating Content
 
-## Edit the portfolio
+Most content changes only require editing a file in [src/data](src/data/).
 
-| What to change | Source |
+| File | Controls |
 | --- | --- |
-| Introduction, role, biography and CV path | `src/data/profile.js` |
-| Years of experience | `src/data/counters.js` |
-| Skills, jobs and education | `src/data/skills.js`, `experience.js` and `education.js` |
-| Project descriptions, demo URLs and repositories | `src/data/projects.js` |
-| Credentials, providers, dates and image dimensions | `src/data/certifications.js` |
-| Collaboration documents, feedback and social links | `src/data/collaborations.js`, `testimonials.js` and `socialLinks.js` |
-| Public contact destinations | `src/data/contact.js` |
-| Analytics website ID and event names | `src/utils/analytics.js` |
-| Social card and page metadata | `public/assets/images/ubaid-ahmad-social.jpg` and `index.html` |
-| Typography, spacing and colors | `src/fonts.css`, `src/index.css` and `tailwind.config.js` |
+| [profile.js](src/data/profile.js) | Headings, text, portrait sources and CV path |
+| [counters.js](src/data/counters.js) | Years of experience shown in the hero |
+| [skills.js](src/data/skills.js) | Skill groups and their display order |
+| [experience.js](src/data/experience.js) | Roles, dates and current role marker |
+| [education.js](src/data/education.js) | Education records |
+| [projects.js](src/data/projects.js) | Screenshots, descriptions, tags, live demos and repositories |
+| [certifications.js](src/data/certifications.js) | Credential type, provider, date, document and dimensions |
+| [collaborations.js](src/data/collaborations.js) | Company logos, documents and external links |
+| [testimonials.js](src/data/testimonials.js) | Author details, quotes, ratings and LinkedIn settings |
+| [socialLinks.js](src/data/socialLinks.js) | Social links in the hero, mobile menu and footer |
+| [contact.js](src/data/contact.js) | Formspree endpoint, WhatsApp destination and location |
 
-Use `specialization` or `course` for a credential. Specializations appear first. Set the image to `null` while a document is pending. The category counts and provider filters update from the data. Keep public images under `public/assets/images/`. Keep the original editable images in `source-images/`, outside the published build.
+For a pending certificate, set `image` to `null`. The entry stays visible with a “Coming soon” label. Use `specialization` or `course` for its `type`.
 
-## Testimonial profiles
+For a clickable testimonial author, set `linkedinEnabled` to `true` and supply a valid HTTPS LinkedIn profile in `linkedinUrl`. Set the flag to `false` to keep the author static without removing the URL.
 
-Each author in `src/data/testimonials.js` has a separate `linkedinEnabled` switch. Set it to `true` and supply the author’s full HTTPS LinkedIn profile URL in `linkedinUrl`. The photo, name and role open the profile together in a new tab. The quote and rating stay static.
+## Architecture
 
-Set `linkedinEnabled` to `false` to turn off the link without deleting the URL. You can omit both fields for an author who has no LinkedIn account.
+[App.jsx](src/App.jsx) renders the ten sections inside `main` and manages the loader and CV dialog. Navigation uses fragments such as `#projects`. When a visitor opens a direct link, React scrolls to the matching section after mounting.
 
-## How it works
+- [useActiveSection](src/hooks/useActiveSection.js) tracks visible sections with `IntersectionObserver`.
+- [useCarousel](src/hooks/useCarousel.js) handles arrow controls, keyboard input and scroll position across four sections.
+- [useScrollReveal](src/hooks/useScrollReveal.js) plays each entrance animation once.
+- [useLockBodyScroll](src/hooks/useLockBodyScroll.js) manages background scrolling and Tab navigation while a dialog is open.
 
-React 19 renders the ten sections. Vite 8 builds the homepage and a separate error page. Tailwind CSS 3 provides the layout. Anime.js handles scroll reveals. The same carousel hook supports touch, keyboard and arrow controls.
+## How Contact Works
 
-The portrait uses responsive WebP sources at 320, 480 and 640 pixels. The loader closes when the portrait settles, with a three-second fallback for a stalled request. Other images load lazily. Credential documents load when opened.
+The form checks the name, message and either an email address or international phone number. Switching channels preserves the name and message and clears the contact field.
 
-The email form posts to Formspree. The WhatsApp action prepares a draft. Visitors choose whether to send it in WhatsApp. Analytics starts only after the owner supplies a public Umami website ID. See [deployment settings](#deployment).
+```mermaid
+flowchart LR
+    fields{"Valid input?"} -->|No| fix["Focus first error"]
+    fields -->|Yes| mode{"Channel"}
+    mode -->|Email| post["Formspree"]
+    post -->|Accepted| clear["Clear form"]
+    post -->|Error| keep["Keep draft"]
+    mode -->|WhatsApp| draft["Open draft"]
+    draft --> send["Send in WhatsApp"]
+    classDef decision fill:#FBF3E6,stroke:#94530A,color:#241F17
+    classDef action fill:#DCE9E6,stroke:#146661,color:#0D423F
+    classDef complete fill:#146661,stroke:#4C8B85,color:#FFFFFF
+    class fields,mode decision
+    class fix,post,keep,draft action
+    class clear,send complete
+```
+
+Email submissions use a hidden honeypot, a guard against duplicate requests and a 15-second timeout. A successful response or HTTP 429 starts a 30-second email cooldown. WhatsApp opens a draft for the visitor to review and send.
+
+## Privacy and Analytics
+
+The site keeps form drafts in memory. Umami stays off by default. To enable it, set the public website ID in [analytics.js](src/utils/analytics.js) or supply `VITE_UMAMI_WEBSITE_ID` at build time.
+
+Analytics runs only on the canonical HTTPS origin in production and respects Do Not Track and Global Privacy Control. Events exclude form values, query strings and URL fragments. See the [privacy policy](PRIVACY.md) and [security policy](SECURITY.md).
+
+## Design System
+
+[tailwind.config.js](tailwind.config.js) defines the cream, teal, mango and ink colors, corner radii and shadows. [fonts.css](src/fonts.css) loads Space Grotesk for headings, Plus Jakarta Sans for body text and Caveat for accents.
+
+Project cards display one, two or three at a time as the viewport widens. Certifications use two cards per page below 640 pixels, a grid at intermediate widths and up to eight cards per page from 1280 pixels.
+
+## Accessibility
+
+- Skills and certification tabs support arrow keys. Certification tabs also support Home and End.
+- Dialogs move focus to the close control, respond to Escape and return focus when closed.
+- Form errors identify invalid fields, link each message to its input and focus the first error.
+- Visible focus styles, alternative text and labels support keyboard and screen reader navigation.
+- Reduced motion preferences shorten transitions and skip scroll reveals.
+
+## Performance
+
+The homepage preloads two fonts and a responsive WebP portrait. The loader closes when the portrait loads or fails, with a three-second fallback. Project screenshots and avatars load lazily. The viewer requests a certificate image only when someone opens it.
+
+## SEO
+
+[index.html](index.html) defines the page title, description, canonical URL, Open Graph tags, Twitter Card tags and Person structured data. A dedicated 1280 by 640 social card supplies the website preview.
+
+The [sitemap](public/sitemap.xml) lists the homepage. Section links share that URL. The [404 page](404.html) uses `noindex` and links back to the portfolio.
 
 ## Deployment
 
-- GitHub Pages uses the existing [workflow](.github/workflows/deploy.yml) to build and publish `dist/` under `/portfolio/` on pushes to `main`. Check HTTPS in [Pages settings](https://github.com/stackiid/portfolio/settings/pages). Review removed files when updating an existing checkout, including the unused offer letter previously under `public/`.
-- The [website preview image](public/assets/images/ubaid-ahmad-social.jpg) is also ready for GitHub. In [repository settings](https://github.com/stackiid/portfolio/settings), find Social preview, choose Edit and upload the JPEG.
-- Netlify and Vercel use the included configuration files and `npm run build:root`. When using a custom domain, set `SITE_URL` to the final HTTPS origin. The build uses the host's production URL if available and falls back to the Pages URL for local previews.
-- For GitHub Pages, add `Sitemap: https://stackiid.github.io/portfolio/sitemap.xml` to the domain's root robots file if you manage it. Otherwise submit the sitemap to Search Console. The project itself publishes `/portfolio/robots.txt`.
-- To enable Umami, set `publicWebsiteId` in `src/utils/analytics.js` for Pages or `VITE_UMAMI_WEBSITE_ID` in the hosting build environment. Only the public website ID belongs here. The integration tracks page views, CV opens and downloads, accepted email submissions and WhatsApp clicks on the canonical HTTPS origin.
+| Host | Configuration | Build | Base path |
+| --- | --- | --- | --- |
+| GitHub Pages | [deploy.yml](.github/workflows/deploy.yml) | `npm run build` | `/portfolio/` |
+| Netlify | [netlify.toml](netlify.toml) | `npm run build:root` | `/` |
+| Vercel | [vercel.json](vercel.json) | `npm run build:root` | `/` |
 
-## Credits and use
+The GitHub Actions workflow runs `npm ci` and builds on pushes to `main`, then publishes `dist/`. Run lint and tests locally because the workflow skips those checks.
 
-The site bundles Space Grotesk, Plus Jakarta Sans and Caveat from Fontsource, and a subset of Font Awesome Free 6.5.2. Their licenses are in `public/assets/fonts/`. The icon files contain only glyphs used by this project. Add the matching glyph and CSS mapping before introducing a new icon.
+For a custom domain on a root build, set `SITE_URL` to the final HTTPS origin. The build uses it for canonical links, social metadata, the sitemap and crawler instructions.
 
-Copyright 2026 Ubaid Ahmad. The [license](LICENSE) permits personal study and reference. Copying, modifying, redistributing or republishing the work requires prior written permission. Third-party assets retain their own licenses.
+## Known Limitations
+
+- GitHub Pages publishes [robots.txt](public/robots.txt) under `/portfolio/`. Crawlers look for it at the domain root. The [deployment guide](docs/DEPLOYMENT.md#search-and-sharing) explains how to advertise the sitemap.
+- Formspree acceptance confirms a submission reached the service. Final inbox delivery depends on the provider.
+- When analytics is enabled, the WhatsApp event records an attempt to open a draft. The site cannot confirm whether the visitor sent the message.
+
+## Documentation
+
+| Guide | Topics |
+| --- | --- |
+| [Architecture](docs/ARCHITECTURE.md) | Rendering, navigation, shared hooks and responsive layouts |
+| [Content Guide](docs/CONTENT_GUIDE.md) | Adding projects, replacing documents and managing author links |
+| [Contact and Analytics](docs/CONTACT_AND_ANALYTICS.md) | Validation rules, error states, delivery and Umami events |
+| [Deployment](docs/DEPLOYMENT.md) | Hosting options, environment variables, release checks and troubleshooting |
+
+## License
+
+Copyright 2026 Ubaid Ahmad. All rights reserved.
+
+The [license](LICENSE) permits personal study and reference. Copying, modifying, redistributing, republishing or using the work in a commercial or client project requires prior written permission.
+
+## Acknowledgements
+
+The repository includes the [font and icon licenses](public/assets/fonts/) for Space Grotesk, Plus Jakarta Sans, Caveat and Font Awesome Free. Thanks to the collaborators who provided testimonials.
