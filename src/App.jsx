@@ -15,42 +15,42 @@ import Collaboration from "./sections/Collaboration/Collaboration.jsx";
 import Testimonials from "./sections/Testimonials/Testimonials.jsx";
 import Contact from "./sections/Contact/Contact.jsx";
 
-// =========================================================
-//                           App
-// =========================================================
+import { trackEvent } from "./utils/analytics.js";
 
-// The loader stays until the hero portrait is decoded AND this much time
-// has passed. HERO_GIVE_UP_MS only exists so a stalled request cannot
-// trap the visitor behind the loader forever.
-const MIN_LOADER_MS = 2000;
-const HERO_GIVE_UP_MS = 15000;
+// Keep the original loading animation, with a limit for stalled requests.
+const HERO_GIVE_UP_MS = 3000;
 
 export default function App() {
-  const [minTimeElapsed, setMinTimeElapsed] = useState(false);
   const [heroSettled, setHeroSettled] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
-
   const handleHeroSettled = useCallback(() => setHeroSettled(true), []);
 
-  useEffect(() => {
-    const minTimer = setTimeout(() => setMinTimeElapsed(true), MIN_LOADER_MS);
-    const giveUpTimer = setTimeout(() => setHeroSettled(true), HERO_GIVE_UP_MS);
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(giveUpTimer);
-    };
-  }, []);
+  function openCv() {
+    setCvModalOpen(true);
+    trackEvent("cv-open");
+  }
 
-  const loading = !(minTimeElapsed && heroSettled);
+  useEffect(() => {
+    if (heroSettled) return;
+    const timeout = setTimeout(handleHeroSettled, HERO_GIVE_UP_MS);
+    return () => clearTimeout(timeout);
+  }, [heroSettled, handleHeroSettled]);
+
+  useEffect(() => {
+    // Deep links can arrive before React has mounted the section.
+    const section = document.getElementById(location.hash.slice(1));
+    if (section?.matches("main section[id]"))
+      section.scrollIntoView({ behavior: "instant" });
+  }, []);
 
   return (
     <>
-      <Loader visible={loading} />
-      <Navbar onDownloadCv={() => setCvModalOpen(true)} />
+      <Loader visible={!heroSettled} />
+      <Navbar onDownloadCv={openCv} />
       <ScrollDots />
       <main>
         <Hero onImageSettled={handleHeroSettled} />
-        <About onDownloadCv={() => setCvModalOpen(true)} />
+        <About onDownloadCv={openCv} />
         <Skills />
         <Experience />
         <Education />

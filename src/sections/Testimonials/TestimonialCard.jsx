@@ -15,7 +15,8 @@ export default function TestimonialCard({ testimonial, delay }) {
       className="flex w-[calc(100vw_-_3rem)] flex-shrink-0 snap-center flex-col gap-4 self-stretch rounded-2xl border border-ink/8 bg-white/70 p-6 opacity-0 sm:w-[300px]"
     >
       <div
-        className="flex gap-0.5 text-mango"
+        role="img"
+        className="flex gap-0.5 text-[#b66c06]"
         aria-label={`${testimonial.stars} out of 5 stars`}
       >
         {Array.from({ length: 5 }).map((_, i) => (
@@ -36,7 +37,7 @@ export default function TestimonialCard({ testimonial, delay }) {
       <figcaption className="flex items-center gap-3 border-t border-ink/8 pt-4">
         <LazyImage
           src={testimonial.avatar}
-          alt=""
+          alt={`Portrait of ${testimonial.name}`}
           width={160}
           height={160}
           className="h-10 w-10 flex-shrink-0 rounded-full"

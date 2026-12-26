@@ -42,7 +42,7 @@ export default function useScrollReveal({ delay = 0, translateY = 24 } = {}) {
 
       if (!node) return;
 
-      if (prefersReducedMotion()) {
+      if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
         node.style.opacity = 1;
         node.style.transform = "none";
         return;

@@ -23,7 +23,7 @@ export default function ScrollDots() {
   const activeId = useActiveSection(SECTION_IDS);
 
   function goTo(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(id)?.scrollIntoView();
   }
 
   return (
@@ -45,7 +45,7 @@ export default function ScrollDots() {
               className={`rounded-full transition-all duration-300 ease-out ${
                 isActive
                   ? "h-2.5 w-2.5 bg-teal"
-                  : "h-1.5 w-1.5 bg-ink/25 group-hover:bg-teal/50"
+                  : "h-1.5 w-1.5 bg-ink/55 group-hover:bg-teal"
               }`}
             />
           </button>

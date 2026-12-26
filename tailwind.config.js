@@ -21,13 +21,13 @@ export default {
         mango: {
           DEFAULT: "#F2A93B",
           light: "#FBE3BD",
-          dark: "#D68A1E",
+          dark: "#94530a",
         },
         // Ink - warm near-black for text, never pure black
         ink: {
           DEFAULT: "#241F17",
           soft: "#6E6455",
-          faint: "#A79C89",
+          faint: "#706556",
         },
       },
       fontFamily: {

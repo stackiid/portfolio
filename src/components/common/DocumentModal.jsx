@@ -39,6 +39,8 @@ export default function DocumentModal({ document: doc, onClose }) {
   return (
     <div
       role="dialog"
+      inert={!open}
+      aria-hidden={!open}
       aria-modal="true"
       aria-label={doc?.title || "Document"}
       className={`fixed inset-0 z-[95] flex items-center justify-center p-4 transition-opacity duration-300 ${
@@ -79,7 +81,7 @@ export default function DocumentModal({ document: doc, onClose }) {
           {doc?.imgSrc ? (
             <LazyImage
               src={doc.imgSrc}
-              alt={doc.title}
+              alt={[doc.title, doc.subtitle].filter(Boolean).join(", ")}
               width={doc.imgSize?.[0] ?? 4}
               height={doc.imgSize?.[1] ?? 3}
               loading="eager"

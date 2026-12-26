@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "lint": "oxlint src tests vite.config.js tailwind.config.js postcss.config.js",
+    "preview": "vite preview",
+    "build:root": "vite build --mode root",
+    "preview:root": "vite preview --mode root",
+    "test": "node --test"
   },
   "dependencies": {
     "animejs": "^4.5.0",
@@ -22,6 +25,6 @@
     "oxlint": "^1.79.0",
     "postcss": "^8.5.26",
     "tailwindcss": "^3.4.19",
-    "vite": "^8.2.2"
+    "vite": "^8.4.6"
   }
 }

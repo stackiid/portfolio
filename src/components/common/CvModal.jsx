@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { trackEvent } from "../../utils/analytics.js";
 import profile from "../../data/profile.js";
 import Button from "../ui/Button.jsx";
 import useLockBodyScroll from "../../hooks/useLockBodyScroll.js";
@@ -48,6 +49,7 @@ export default function CvModal({ open, onClose }) {
     link.setAttribute("download", "");
     document.body.appendChild(link);
     link.click();
+    trackEvent("cv-download");
     link.remove();
     closeModal();
   }
@@ -61,6 +63,8 @@ export default function CvModal({ open, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
+        inert={!showAction}
+        aria-hidden={!showAction}
         aria-label="CV options"
         className={`fixed inset-0 z-[96] flex items-center justify-center p-4 transition-opacity duration-300 ${
           showAction ? "opacity-100" : "pointer-events-none opacity-0"
@@ -73,7 +77,7 @@ export default function CvModal({ open, onClose }) {
         />
 
         <div
-          className={`relative w-full max-w-sm rounded-2xl bg-cream p-6 shadow-card transition-transform duration-300 ${
+          className={`relative max-h-[90dvh] overflow-y-auto w-full max-w-sm rounded-2xl bg-cream p-6 shadow-card transition-transform duration-300 ${
             showAction ? "scale-100" : "scale-95"
           }`}
         >
@@ -122,6 +126,8 @@ export default function CvModal({ open, onClose }) {
       <div
         role="dialog"
         aria-modal="true"
+        inert={!showViewer}
+        aria-hidden={!showViewer}
         aria-label="CV viewer"
         className={`fixed inset-0 z-[96] flex items-center justify-center p-3 transition-opacity duration-300 sm:p-4 ${
           showViewer ? "opacity-100" : "pointer-events-none opacity-0"
@@ -161,7 +167,7 @@ export default function CvModal({ open, onClose }) {
             </div>
           </div>
 
-          <div className="flex-1 bg-ink/5">
+          <div className="min-h-0 flex-1 bg-ink/5">
             {showViewer && (
               <iframe
                 src={profile.resumeFile}

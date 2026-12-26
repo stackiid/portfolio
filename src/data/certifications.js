@@ -6,7 +6,7 @@
 // don't have an issued document yet - the modal shows a
 // "Document coming soon" state instead of a broken image.
 //
-// type: "course" | "specialization" - drives the category tabs in
+// type: "specialization" | "course" - drives the category tabs in
 // the Certifications section. Categories, organization filters
 // and all counts are derived from this data automatically.
 // =========================================================
@@ -18,7 +18,7 @@ const certifications = [
     type: "specialization",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-google-prompting-essentials-specialization.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Use AI as a Creative or Expert Partner",
@@ -26,7 +26,7 @@ const certifications = [
     type: "course",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-use-ai-as-a-creative-or-expert-partner.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Speed Up Data Analysis and Presentation Building",
@@ -34,7 +34,7 @@ const certifications = [
     type: "course",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-speed-up-data-analysis-and-presentation-building.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Design Prompts for Everyday Work Tasks",
@@ -42,7 +42,7 @@ const certifications = [
     type: "course",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-design-prompts-for-everyday-work-tasks.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Software Quality Assurance and Testing Specialization",
@@ -50,7 +50,7 @@ const certifications = [
     type: "specialization",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/board-infinity-software-quality-assurance-and-testing-specialization.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Practical Software Testing",
@@ -58,7 +58,7 @@ const certifications = [
     type: "course",
     date: "December 13, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/board-infinity-practical-software-testing.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Advanced Quality and Capstone Project",
@@ -66,7 +66,7 @@ const certifications = [
     type: "course",
     date: "December 12, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/board-infinity-advanced-quality-and-capstone-project.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Automation and Modern Testing Tools",
@@ -74,7 +74,7 @@ const certifications = [
     type: "course",
     date: "December 12, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/board-infinity-automation-and-modern-testing-tool.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Introduction to Software Quality Assurance",
@@ -82,7 +82,7 @@ const certifications = [
     type: "course",
     date: "December 08, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/board-infinity-introduction-to-software-quality-assurance.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Google UX Design Professional Certificate",
@@ -90,7 +90,7 @@ const certifications = [
     type: "specialization",
     date: "December 07, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-google-ux-design-professional-certificate.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Accelerate Your Job Search with AI",
@@ -98,7 +98,7 @@ const certifications = [
     type: "course",
     date: "December 07, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-accelerate-your-job-search-with-ai.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Design a User Experience for Social Good & Prepare for Jobs",
@@ -106,7 +106,7 @@ const certifications = [
     type: "course",
     date: "December 07, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-design-a-user-experience-for-social-good-&-prepare-for-jobs.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Build Dynamic User Interfaces (UI) for Websites",
@@ -114,7 +114,7 @@ const certifications = [
     type: "course",
     date: "December 05, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-build-dynamic-user-interfaces-ui-for-websites.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Create High-Fidelity Designs and Prototypes in Figma",
@@ -122,7 +122,7 @@ const certifications = [
     type: "course",
     date: "December 05, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-create-high-fidelity-designs-and-prototypes-in-figma.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Conduct UX Research and Test Early Concepts",
@@ -130,7 +130,7 @@ const certifications = [
     type: "course",
     date: "December 04, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-conduct-ux-research-and-test-early-concepts.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Build Wireframes and Low-Fidelity Prototypes",
@@ -138,7 +138,7 @@ const certifications = [
     type: "course",
     date: "December 02, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-build-wireframes-and-low-fidelity-prototypes.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Start the UX Design Process: Empathize, Define, and Ideate",
@@ -146,7 +146,7 @@ const certifications = [
     type: "course",
     date: "December 02, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-the-ux-design-process-empathize-define-and-ideate.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Information Security and Fundamentals",
@@ -154,7 +154,7 @@ const certifications = [
     type: "course",
     date: "November 25, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/ec-council-information-security-fundamentals.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Meta Front-End Developer Professional Certificate",
@@ -162,7 +162,7 @@ const certifications = [
     type: "specialization",
     date: "November 22, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-front-end-developer.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Advanced React",
@@ -170,7 +170,7 @@ const certifications = [
     type: "course",
     date: "November 22, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-advanced-react.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "UI/UX & Webflow",
@@ -178,7 +178,7 @@ const certifications = [
     type: "course",
     date: "November 18, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/digiskills-uix-and-webflow.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1017],
   },
   {
     name: "Full Stack Development with MERN",
@@ -186,7 +186,7 @@ const certifications = [
     type: "course",
     date: "November 18, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/digiskills-full-stack-development-with-mern.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1017],
   },
   {
     name: "Coding Interview Preparation",
@@ -194,7 +194,7 @@ const certifications = [
     type: "course",
     date: "November 09, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-coding-interview-preparation.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Start Writing Prompts like a Pro",
@@ -202,7 +202,7 @@ const certifications = [
     type: "course",
     date: "November 08, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/google-start-writing-prompts-like-a-pro.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Front-End Developer Capstone",
@@ -210,7 +210,7 @@ const certifications = [
     type: "course",
     date: "November 05, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-front-end-developer-capstone.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Principles of UXUI Design",
@@ -218,7 +218,7 @@ const certifications = [
     type: "course",
     date: "November 04, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-principles-of-uxui-design.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Introduction to Front-End Development",
@@ -226,7 +226,7 @@ const certifications = [
     type: "course",
     date: "October 16, 2026",
     image: `${import.meta.env.BASE_URL}assets/images/credentials/meta-introduction-to-front-end-development.webp`,
-    imageSize: [1280, 989],
+    imageSize: [1440, 1113],
   },
   {
     name: "Programming with JavaScript",

@@ -3,112 +3,127 @@ import contact from "../../data/contact.js";
 import SectionHeading from "../../components/common/SectionHeading.jsx";
 import useScrollReveal from "../../hooks/useScrollReveal.js";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+\d][\d\s-]{7,}$/;
-const SUCCESS_RESET_MS = 3000;
+import {
+  COOLDOWN_MS,
+  LIMITS,
+  validateContact,
+  whatsappUrl,
+} from "../../utils/contact.js";
+import { trackEvent } from "../../utils/analytics.js";
 
-// =========================================================
-//                          Contact
-// ---------------------------------------------------------
-// Two real submit paths, matching the previous site's data:
-//   - "email"    -> POST to Formspree, JSON response
-//   - "whatsapp" -> opens a pre-filled wa.me deep link
-// =========================================================
+const EMPTY = { name: "", contact: "", message: "" };
 
 export default function Contact() {
   const [mode, setMode] = useState("email");
-  const [values, setValues] = useState({ name: "", contact: "", message: "" });
+  const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle");
   const headingRef = useScrollReveal();
   const formRef = useScrollReveal({ delay: 120 });
-  const resetTimerRef = useRef(null);
+  const resetTimer = useRef(null);
+  const pending = useRef(null);
+  const nextAttempt = useRef(0);
+  const sending = status === "sending";
 
-  useEffect(() => {
-    return () => clearTimeout(resetTimerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      clearTimeout(resetTimer.current);
+      pending.current?.abort();
+    },
+    [],
+  );
+
+  function resetStatus() {
+    clearTimeout(resetTimer.current);
+    setStatus("idle");
+  }
 
   function succeed() {
     setStatus("success");
-    clearTimeout(resetTimerRef.current);
-    resetTimerRef.current = setTimeout(
-      () => setStatus("idle"),
-      SUCCESS_RESET_MS,
-    );
+    clearTimeout(resetTimer.current);
+    resetTimer.current = setTimeout(() => setStatus("idle"), 4000);
   }
 
   function updateField(field, value) {
-    setValues((v) => ({ ...v, [field]: value }));
-    if (errors[field]) setErrors((e) => ({ ...e, [field]: null }));
-    if (status === "success" || status === "error") {
-      clearTimeout(resetTimerRef.current);
-      setStatus("idle");
+    setValues((old) => ({ ...old, [field]: value }));
+    if (errors[field] || errors.form) {
+      setErrors((old) => ({ ...old, [field]: undefined, form: undefined }));
     }
-  }
-
-  function validate() {
-    const next = {};
-    if (!values.name.trim()) next.name = "Please enter your name.";
-
-    if (!values.contact.trim()) {
-      next.contact =
-        mode === "email"
-          ? "Please enter your email."
-          : "Please enter your WhatsApp number.";
-    } else if (mode === "email" && !EMAIL_RE.test(values.contact.trim())) {
-      next.contact = "That doesn't look like a valid email.";
-    } else if (mode === "whatsapp" && !PHONE_RE.test(values.contact.trim())) {
-      next.contact = "Please include a valid phone number, with country code.";
-    }
-
-    if (!values.message.trim() || values.message.trim().length < 10) {
-      next.message = "Message should be at least 10 characters.";
-    }
-
-    setErrors(next);
-    return Object.keys(next).length === 0;
+    resetStatus();
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!validate()) return;
-
-    if (mode === "whatsapp") {
-      const text = encodeURIComponent(
-        `Hi Ubaid,\n\nMy name is ${values.name.trim()}.\n\n${values.message.trim()}\n\n— My WhatsApp: ${values.contact.trim()}`,
-      );
-      window.open(
-        `https://wa.me/${contact.whatsappNumber}?text=${text}`,
-        "_blank",
-      );
-      succeed();
-      setValues({ name: "", contact: "", message: "" });
+    if (pending.current) return;
+    const form = e.currentTarget;
+    if (form.elements.namedItem("_gotcha").value) return;
+    const issues = validateContact(mode, values);
+    setErrors(issues);
+    const [first] = Object.keys(issues);
+    if (first) {
+      form.querySelector("#cf-" + first)?.focus();
       return;
     }
 
+    if (mode === "whatsapp") {
+      const url = whatsappUrl(contact.whatsappNumber, values);
+      window.open(url, "_blank", "noopener,noreferrer");
+      trackEvent("whatsapp-open");
+      // Keep the draft if the browser blocks the new window.
+      succeed();
+      return;
+    }
+
+    if (Date.now() < nextAttempt.current) {
+      const seconds = Math.ceil((nextAttempt.current - Date.now()) / 1000);
+      setErrors({
+        form: "Please wait " + seconds + " seconds before sending again.",
+      });
+      return;
+    }
+
+    const controller = new AbortController();
+    pending.current = controller;
+    const timeout = setTimeout(() => controller.abort(), 15000);
     setStatus("sending");
+    const body = new FormData();
+    body.set("name", values.name.trim());
+    body.set("email", values.contact.trim());
+    body.set("message", values.message.trim());
+    body.set("_gotcha", "");
     try {
-      const res = await fetch(contact.formspreeEndpoint, {
+      const response = await fetch(contact.formspreeEndpoint, {
         method: "POST",
         headers: { Accept: "application/json" },
-        body: new FormData(e.target),
+        body,
+        signal: controller.signal,
       });
-
-      if (res.ok) {
+      if (response.ok) {
+        nextAttempt.current = Date.now() + COOLDOWN_MS;
+        setValues(EMPTY);
         succeed();
-        setValues({ name: "", contact: "", message: "" });
+        trackEvent("contact-accepted");
+      } else if (response.status === 429) {
+        nextAttempt.current = Date.now() + COOLDOWN_MS;
+        setErrors({
+          form: "Too many requests. Wait at least 30 seconds before trying again.",
+        });
+        setStatus("idle");
       } else {
         setStatus("error");
       }
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timeout);
+      pending.current = null;
     }
   }
 
   const submitLabel = {
     idle: mode === "email" ? "Send Message" : "Continue on WhatsApp",
     sending: "Sending…",
-    success: "Sent!",
+    success: mode === "email" ? "Sent!" : "Continue on WhatsApp",
     error: "Try Again",
   }[status];
 
@@ -137,12 +152,16 @@ export default function Contact() {
               <button
                 key={m}
                 type="button"
+                aria-pressed={mode === m}
+                disabled={sending}
                 onClick={() => {
+                  if (m === mode) return;
+                  resetStatus();
                   setMode(m);
-                  setStatus("idle");
+                  setValues((old) => ({ ...old, contact: "" }));
                   setErrors({});
                 }}
-                className={`flex-1 rounded-full px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                className={`flex-1 whitespace-nowrap rounded-full px-2 min-[375px]:px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   mode === m
                     ? "bg-teal text-cream"
                     : "text-ink-soft hover:text-teal"
@@ -163,9 +182,18 @@ export default function Contact() {
 
           <form
             onSubmit={handleSubmit}
+            aria-busy={sending}
             noValidate
             className="flex flex-col gap-4"
           >
+            <input
+              className="hidden"
+              type="text"
+              name="_gotcha"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+            />
             <div>
               <label
                 htmlFor="cf-name"
@@ -175,20 +203,24 @@ export default function Contact() {
               </label>
               <input
                 id="cf-name"
+                required
+                readOnly={sending}
+                autoComplete="name"
+                maxLength={LIMITS.name}
                 name="name"
                 type="text"
                 value={values.name}
                 onChange={(e) => updateField("name", e.target.value)}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "cf-name-error" : undefined}
-                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
-                  errors.name ? "border-red-400" : "border-ink/10"
+                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
+                  errors.name ? "border-red-700" : "border-ink/50"
                 }`}
               />
               {errors.name && (
                 <p
                   id="cf-name-error"
-                  className="mt-1 text-xs font-medium text-red-500"
+                  className="mt-1 text-xs font-medium text-red-800"
                 >
                   {errors.name}
                 </p>
@@ -204,6 +236,10 @@ export default function Contact() {
               </label>
               <input
                 id="cf-contact"
+                required
+                readOnly={sending}
+                autoComplete={mode === "email" ? "email" : "tel"}
+                maxLength={LIMITS[mode]}
                 name={mode === "email" ? "email" : "phone"}
                 type={mode === "email" ? "email" : "tel"}
                 placeholder={
@@ -215,14 +251,14 @@ export default function Contact() {
                 aria-describedby={
                   errors.contact ? "cf-contact-error" : undefined
                 }
-                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
-                  errors.contact ? "border-red-400" : "border-ink/10"
+                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
+                  errors.contact ? "border-red-700" : "border-ink/50"
                 }`}
               />
               {errors.contact && (
                 <p
                   id="cf-contact-error"
-                  className="mt-1 text-xs font-medium text-red-500"
+                  className="mt-1 text-xs font-medium text-red-800"
                 >
                   {errors.contact}
                 </p>
@@ -238,6 +274,10 @@ export default function Contact() {
               </label>
               <textarea
                 id="cf-message"
+                required
+                readOnly={sending}
+                minLength={10}
+                maxLength={LIMITS.message}
                 name="message"
                 rows={5}
                 value={values.message}
@@ -246,14 +286,14 @@ export default function Contact() {
                 aria-describedby={
                   errors.message ? "cf-message-error" : undefined
                 }
-                className={`w-full resize-none rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
-                  errors.message ? "border-red-400" : "border-ink/10"
+                className={`w-full resize-none rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
+                  errors.message ? "border-red-700" : "border-ink/50"
                 }`}
               />
               {errors.message && (
                 <p
                   id="cf-message-error"
-                  className="mt-1 text-xs font-medium text-red-500"
+                  className="mt-1 text-xs font-medium text-red-800"
                 >
                   {errors.message}
                 </p>
@@ -262,8 +302,9 @@ export default function Contact() {
 
             <button
               type="submit"
-              disabled={status === "sending"}
-              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-soft transition-all duration-300 disabled:opacity-70 ${
+              aria-live="polite"
+              disabled={sending || (status === "success" && mode === "email")}
+              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-soft transition-all duration-300 disabled:cursor-default ${
                 status === "success"
                   ? "bg-teal-dark"
                   : "bg-teal hover:bg-teal-dark"
@@ -274,14 +315,24 @@ export default function Contact() {
             </button>
 
             <div role="status" aria-live="polite">
+              {errors.form && (
+                <p className="text-sm font-medium text-red-800">
+                  {errors.form}
+                </p>
+              )}
+              {status === "success" && mode === "email" && (
+                <p className="sr-only">Message submitted successfully.</p>
+              )}
               {status === "success" && mode === "whatsapp" && (
                 <p className="text-sm font-medium text-teal">
-                  Redirected to WhatsApp. If it didn't open, try again.
+                  Press Send in WhatsApp to finish. If it did not open, allow
+                  pop-ups and try again.
                 </p>
               )}
               {status === "error" && (
-                <p className="text-sm font-medium text-red-500">
-                  Something went wrong sending that - please try again.
+                <p className="text-sm font-medium text-red-800">
+                  Unable to confirm delivery. Your draft is still here. Please
+                  try again.
                 </p>
               )}
             </div>

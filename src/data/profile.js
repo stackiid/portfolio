@@ -43,7 +43,7 @@ const profile = {
   location: "Swabi, Khyber Pakhtunkhwa, Pakistan",
   email: "contact form (see Contact section)",
   profileImage: `${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-640.webp`,
-  profileImageSrcSet: `${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-320.webp 320w, ${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-640.webp 640w`,
+  profileImageSrcSet: `${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-320.webp 320w, ${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-480.webp 480w, ${import.meta.env.BASE_URL}assets/images/profile/ubaid-ahmad-profile-640.webp 640w`,
   resumeFile: `${import.meta.env.BASE_URL}assets/resume/ubaid-ahmad-resume.pdf`,
 };
 

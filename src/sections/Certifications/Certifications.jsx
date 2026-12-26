@@ -29,8 +29,8 @@ const ALL = "All";
 
 // Display order and labels for the `type` values in the data file.
 const CATEGORY_DEFS = [
-  { type: "course", label: "Courses" },
   { type: "specialization", label: "Specializations" },
+  { type: "course", label: "Courses" },
 ];
 
 const MOBILE_PAGE_SIZE = 2;
@@ -50,7 +50,7 @@ function CertCard({ cert, onOpen, delay }) {
       <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-teal-light text-teal">
         <i className="fa-solid fa-certificate" aria-hidden="true" />
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 max-w-full">
         <h3 className="break-words font-display text-sm font-bold leading-snug text-ink">
           {cert.name}
         </h3>
@@ -239,10 +239,10 @@ export default function Certifications() {
                     role="tab"
                     id={`certifications-tab-${cat.type}`}
                     aria-selected={selected}
-                    aria-controls={`certifications-panel-${cat.type}`}
+                    aria-controls="certifications-panel"
                     tabIndex={selected ? 0 : -1}
                     onClick={() => selectCategory(cat.type)}
-                    className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 motion-reduce:transition-none ${
+                    className={`flex items-center gap-2 rounded-full px-3 min-[400px]:px-5 py-2.5 text-sm font-semibold transition-all duration-300 motion-reduce:transition-none ${
                       selected
                         ? "bg-teal text-cream shadow-soft"
                         : "bg-white/70 text-ink-soft hover:text-teal"
@@ -251,7 +251,7 @@ export default function Certifications() {
                     {cat.label}
                     <span
                       className={`text-xs font-medium ${
-                        selected ? "text-cream/80" : "text-ink-faint"
+                        selected ? "text-cream" : "text-ink-faint"
                       }`}
                     >
                       ({cat.count})
@@ -263,7 +263,7 @@ export default function Certifications() {
 
             <div
               role="tabpanel"
-              id={`certifications-panel-${currentType}`}
+              id="certifications-panel"
               aria-labelledby={`certifications-tab-${currentType}`}
             >
               <div

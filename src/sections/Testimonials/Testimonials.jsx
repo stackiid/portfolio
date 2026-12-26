@@ -10,7 +10,7 @@ import useCarousel from "../../hooks/useCarousel.js";
 
 export default function Testimonials() {
   const { trackRef, canPrev, canNext, scrollPrev, scrollNext, handleKeyDown } =
-    useCarousel({ itemSelector: "[data-carousel-item]" });
+    useCarousel({ gap: 20, itemSelector: "[data-carousel-item]" });
 
   const average =
     testimonials.length > 0

@@ -15,7 +15,7 @@ const collaborations = [
     clientLink: {
       label: "LinkedIn",
       icon: "fa-brands fa-linkedin",
-      url: "https://www.linkedin.com/company/https-www.linkedin.com-company-her-dev/",
+      url: "https://www.linkedin.com/company/herdev-tech/",
     },
   },
 ];

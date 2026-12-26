@@ -38,7 +38,7 @@ export default function Hero({ onImageSettled }) {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100dvh] items-center overflow-hidden pb-10 pt-[8.5rem] sm:pb-14 sm:pt-[9.5rem] lg:pt-[10.5rem]"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pb-10 pt-[8.5rem] sm:pb-14 sm:pt-[9.5rem] lg:pt-[10.5rem]"
     >
       {/* Ambient background accents */}
       <div
@@ -58,7 +58,7 @@ export default function Hero({ onImageSettled }) {
             className="order-2 flex flex-col items-center gap-8 text-center opacity-0 lg:order-1 lg:col-span-4 lg:items-start lg:text-left"
           >
             <div>
-              <p className="font-script text-3xl text-mango-dark">
+              <p className="font-script text-3xl text-[#a35b06]">
                 {profile.greeting}
               </p>
               <h1
@@ -93,7 +93,7 @@ export default function Hero({ onImageSettled }) {
             className="order-1 flex justify-center opacity-0 lg:order-2 lg:col-span-4"
           >
             <div className="relative">
-              <div className="h-64 w-64 rounded-full bg-gradient-to-b from-teal-light via-cream-soft to-mango-light p-2 shadow-card sm:h-80 sm:w-80">
+              <div className="h-64 w-64 rounded-full bg-gradient-to-b from-teal-light via-cream-soft to-mango-light p-2 shadow-card sm:h-80 sm:w-80 lg:h-72 lg:w-72 xl:h-80 xl:w-80">
                 <div className="h-full w-full overflow-hidden rounded-full bg-cream-soft">
                   <img
                     ref={imgRef}
@@ -118,7 +118,7 @@ export default function Hero({ onImageSettled }) {
                 Developer
               </span>
 
-              <span className="absolute right-[-2.5rem] top-[62%] inline-flex -translate-y-1/2 items-center gap-1.5 rounded-full bg-mango px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-ink shadow-soft">
+              <span className="absolute right-[-0.5rem] min-[375px]:right-[-2.5rem] top-[62%] inline-flex -translate-y-1/2 items-center gap-1.5 rounded-full bg-mango px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-ink shadow-soft">
                 <i
                   className="fa-solid fa-compass-drafting text-teal-dark"
                   aria-hidden="true"
@@ -138,7 +138,7 @@ export default function Hero({ onImageSettled }) {
             </p>
 
             <div className="hidden lg:block">
-              <p className="font-script text-3xl leading-none text-mango-dark">
+              <p className="font-script text-3xl leading-none text-[#a35b06]">
                 {profile.tagline}
               </p>
               <p className="font-display text-2xl font-bold text-teal">

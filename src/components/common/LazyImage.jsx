@@ -92,7 +92,7 @@ function LazyImageInner({
 
       <div
         role={decorative ? undefined : "status"}
-        aria-hidden={decorative ? true : undefined}
+        aria-hidden={decorative || status === "ready" ? true : undefined}
         className={`absolute inset-0 flex flex-col items-center justify-center text-ink-soft ${compact ? "gap-1" : "gap-3"} transition-opacity duration-300 ${
           status === "ready" ? "pointer-events-none opacity-0" : "opacity-100"
         }`}

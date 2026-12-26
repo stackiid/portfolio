@@ -60,7 +60,7 @@ function CollaborationCard({ item, delay, onOpenDocument, carousel }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${item.companyName} on ${item.clientLink.label}`}
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-mango-light text-mango-dark transition-all duration-300 hover:bg-mango hover:text-cream"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-mango-light text-mango-dark transition-all duration-300 hover:bg-mango hover:text-ink"
           >
             <i className={item.clientLink.icon} aria-hidden="true" />
           </a>
@@ -80,6 +80,7 @@ export default function Collaboration() {
   const { trackRef, canPrev, canNext, scrollPrev, scrollNext, handleKeyDown } =
     useCarousel({
       itemSelector: "[data-carousel-item]",
+      gap: 16,
       autoAdvanceMs: isMobile ? 5000 : 0,
     });
 

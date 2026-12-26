@@ -163,8 +163,8 @@ html::-webkit-scrollbar {
 
 /* Flip hint above the project cards. Hover-capable devices see the hover
    wording, touch devices the tap wording; the other is display:none so it
-   is also hidden from assistive tech. The soft pulse stays within a very
-   light opacity range and is disabled for reduced-motion users. */
+   is also hidden from assistive tech. The soft pulse stays within a high-contrast
+   opacity range and is disabled for reduced-motion users. */
 .flip-hint__hover {
   display: inline-flex;
 }
@@ -185,16 +185,16 @@ html::-webkit-scrollbar {
 @keyframes flip-hint-pulse {
   0%,
   100% {
-    opacity: 0.28;
+    opacity: 0.92;
   }
   50% {
-    opacity: 0.7;
+    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .flip-hint {
     animation: none;
-    opacity: 0.55;
+    opacity: 1;
   }
 }
 
@@ -216,4 +216,11 @@ html::-webkit-scrollbar {
   .lazy-hourglass {
     animation: none;
   }
+}
+
+@media (max-width: 359px) {
+  .menu-socials { gap: .375rem; }
+}
+@media (min-width: 1024px) {
+  section[id] { scroll-margin-top: 6.5rem; }
 }

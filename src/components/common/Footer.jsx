@@ -24,7 +24,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-ink/10 bg-cream-soft/60">
-      <div className="container-custom grid gap-10 py-14 sm:grid-cols-3">
+      <div className="container-custom grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-3">
         <div>
           <a href="#hero" className="font-display text-xl font-bold text-teal">
             {profile.firstName}
@@ -72,7 +72,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-ink/10 py-6">
-        <div className="container-custom flex flex-col items-center justify-between gap-3 sm:flex-row">
+        <div className="container-custom flex flex-col items-center justify-between gap-3 sm:flex-row text-center sm:text-left">
           <p className="text-xs text-ink-faint">
             &copy; {year} {profile.name}. Custom-coded for maximum impact.
           </p>

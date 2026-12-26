@@ -25,6 +25,12 @@ export default function MobileMenu({
   useEffect(() => {
     if (!open) return;
 
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) onClose();
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+
     function handleKeyDown(e) {
       if (e.key === "Escape") {
         onClose();
@@ -36,12 +42,19 @@ export default function MobileMenu({
     firstLink?.focus();
 
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open, onClose, triggerRef]);
 
   return (
     <div
       className={`fixed inset-0 z-[90] lg:hidden ${open ? "" : "pointer-events-none"}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      inert={!open}
       aria-hidden={!open}
     >
       {/* Backdrop */}
@@ -87,7 +100,7 @@ export default function MobileMenu({
           ))}
         </ul>
 
-        <div className="flex flex-col gap-5 border-t border-ink/10 px-6 py-6">
+        <div className="flex flex-col gap-5 border-t border-ink/10 px-3 py-6 sm:px-6">
           <Button
             onClick={() => {
               onClose();
@@ -99,7 +112,7 @@ export default function MobileMenu({
           >
             Download CV
           </Button>
-          <SocialLinks className="justify-center" />
+          <SocialLinks className="justify-center menu-socials" />
         </div>
       </nav>
     </div>

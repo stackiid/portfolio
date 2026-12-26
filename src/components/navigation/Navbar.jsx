@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import profile from "../../data/profile.js";
 import Button from "../ui/Button.jsx";
 import MobileMenu from "./MobileMenu.jsx";
@@ -31,6 +31,7 @@ const MOBILE_NAV_ITEMS = [
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Projects", href: "#projects" },
   { label: "Certifications", href: "#certifications" },
   { label: "Testimonials", href: "#testimonials" },
@@ -44,6 +45,10 @@ export default function Navbar({ onDownloadCv }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const triggerRef = useRef(null);
+  const closeMenu = useCallback(() => {
+    triggerRef.current?.focus({ preventScroll: true });
+    setMenuOpen(false);
+  }, []);
   const activeSectionId = useActiveSection(SECTION_IDS);
   const activeHash = `#${activeSectionId}`;
 
@@ -65,7 +70,7 @@ export default function Navbar({ onDownloadCv }) {
               : "bg-cream/50 backdrop-blur-sm border border-ink/5"
           }`}
         >
-          <div className="flex h-16 items-center justify-between px-4 sm:h-20 sm:px-6">
+          <div className="flex h-16 items-center justify-between px-3 min-[360px]:px-4 sm:h-20 sm:px-6">
             <a
               href="#hero"
               className="font-display text-2xl font-bold text-teal tracking-tight"
@@ -82,7 +87,7 @@ export default function Navbar({ onDownloadCv }) {
                     <li key={item.href}>
                       <a
                         href={item.href}
-                        className={`rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                        className={`whitespace-nowrap rounded-full px-2.5 xl:px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                           isActive
                             ? "bg-teal text-cream"
                             : "text-ink hover:text-teal"
@@ -96,12 +101,12 @@ export default function Navbar({ onDownloadCv }) {
               </ul>
             </nav>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 min-[360px]:gap-3">
               <Button
                 onClick={onDownloadCv}
                 variant="primary"
                 icon="fa-solid fa-download"
-                className="hidden sm:inline-flex"
+                className="max-sm:px-3 max-sm:py-2.5 max-sm:text-xs whitespace-nowrap"
               >
                 Download CV
               </Button>
@@ -122,7 +127,7 @@ export default function Navbar({ onDownloadCv }) {
 
       <MobileMenu
         open={menuOpen}
-        onClose={() => setMenuOpen(false)}
+        onClose={closeMenu}
         navItems={MOBILE_NAV_ITEMS}
         triggerRef={triggerRef}
         onDownloadCv={onDownloadCv}

@@ -19,7 +19,7 @@ export default function Loader({ visible }) {
       aria-label="Loading"
       aria-hidden={!visible}
       onTransitionEnd={() => !visible && setGone(true)}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-cream transition-opacity duration-500 ${
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-cream transition-opacity duration-300 ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
