@@ -7,6 +7,31 @@ import LazyImage from "../../components/common/LazyImage.jsx";
 
 export default function TestimonialCard({ testimonial, delay }) {
   const ref = useScrollReveal({ delay });
+  const { linkedinEnabled, linkedinUrl } = testimonial;
+  const canLink =
+    linkedinEnabled === true &&
+    typeof linkedinUrl === "string" &&
+    /^https:\/\/(?:www\.)?linkedin\.com\/in\/[a-z0-9_-]+\/?(?:[?#][^\s]*)?$/i.test(
+      linkedinUrl,
+    );
+
+  const author = (
+    <>
+      <LazyImage
+        src={testimonial.avatar}
+        alt={`Portrait of ${testimonial.name}`}
+        width={160}
+        height={160}
+        className="h-10 w-10 flex-shrink-0 rounded-full"
+      />
+      <div>
+        <p className="text-sm font-bold text-ink group-hover/author:text-teal group-hover/author:underline group-focus-visible/author:underline">
+          {testimonial.name}
+        </p>
+        <p className="text-xs text-ink-faint">{testimonial.role}</p>
+      </div>
+    </>
+  );
 
   return (
     <figure
@@ -34,18 +59,20 @@ export default function TestimonialCard({ testimonial, delay }) {
         &ldquo;{testimonial.text}&rdquo;
       </blockquote>
 
-      <figcaption className="flex items-center gap-3 border-t border-ink/8 pt-4">
-        <LazyImage
-          src={testimonial.avatar}
-          alt={`Portrait of ${testimonial.name}`}
-          width={160}
-          height={160}
-          className="h-10 w-10 flex-shrink-0 rounded-full"
-        />
-        <div>
-          <p className="text-sm font-bold text-ink">{testimonial.name}</p>
-          <p className="text-xs text-ink-faint">{testimonial.role}</p>
-        </div>
+      <figcaption className="border-t border-ink/8 pt-4">
+        {canLink ? (
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${testimonial.name} on LinkedIn (opens in a new tab)`}
+            className="group/author flex items-center gap-3 rounded-md"
+          >
+            {author}
+          </a>
+        ) : (
+          <div className="flex items-center gap-3">{author}</div>
+        )}
       </figcaption>
     </figure>
   );

@@ -75,6 +75,9 @@ test("all content files resolve and active external links use HTTPS", async () =
     const links = [
       contact.formspreeEndpoint,
       ...social.map((s) => s.url),
+      ...testimonials
+        .filter((t) => t.linkedinEnabled === true && t.linkedinUrl)
+        .map((t) => t.linkedinUrl),
       ...projects.filter((p) => p.liveEnabled).map((p) => p.liveUrl),
       ...projects.filter((p) => p.repoEnabled).map((p) => p.repoUrl),
       ...collaborations

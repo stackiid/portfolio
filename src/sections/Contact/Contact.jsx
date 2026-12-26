@@ -213,14 +213,14 @@ export default function Contact() {
                 onChange={(e) => updateField("name", e.target.value)}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "cf-name-error" : undefined}
-                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
-                  errors.name ? "border-red-700" : "border-ink/50"
+                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
+                  errors.name ? "border-red-400" : "border-ink/10"
                 }`}
               />
               {errors.name && (
                 <p
                   id="cf-name-error"
-                  className="mt-1 text-xs font-medium text-red-800"
+                  className="mt-1 text-xs font-medium text-red-500"
                 >
                   {errors.name}
                 </p>
@@ -251,14 +251,14 @@ export default function Contact() {
                 aria-describedby={
                   errors.contact ? "cf-contact-error" : undefined
                 }
-                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
-                  errors.contact ? "border-red-700" : "border-ink/50"
+                className={`w-full rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
+                  errors.contact ? "border-red-400" : "border-ink/10"
                 }`}
               />
               {errors.contact && (
                 <p
                   id="cf-contact-error"
-                  className="mt-1 text-xs font-medium text-red-800"
+                  className="mt-1 text-xs font-medium text-red-500"
                 >
                   {errors.contact}
                 </p>
@@ -286,14 +286,14 @@ export default function Contact() {
                 aria-describedby={
                   errors.message ? "cf-message-error" : undefined
                 }
-                className={`w-full resize-none rounded-xl border bg-white/80 px-4 py-3 text-base sm:text-sm placeholder:text-ink-soft transition-colors focus:border-teal ${
-                  errors.message ? "border-red-700" : "border-ink/50"
+                className={`w-full resize-none rounded-xl border bg-white/80 px-4 py-3 text-sm outline-none transition-colors focus:border-teal ${
+                  errors.message ? "border-red-400" : "border-ink/10"
                 }`}
               />
               {errors.message && (
                 <p
                   id="cf-message-error"
-                  className="mt-1 text-xs font-medium text-red-800"
+                  className="mt-1 text-xs font-medium text-red-500"
                 >
                   {errors.message}
                 </p>
@@ -304,7 +304,7 @@ export default function Contact() {
               type="submit"
               aria-live="polite"
               disabled={sending || (status === "success" && mode === "email")}
-              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-soft transition-all duration-300 disabled:cursor-default ${
+              className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-cream shadow-soft transition-all duration-300 disabled:opacity-70 ${
                 status === "success"
                   ? "bg-teal-dark"
                   : "bg-teal hover:bg-teal-dark"
@@ -316,7 +316,7 @@ export default function Contact() {
 
             <div role="status" aria-live="polite">
               {errors.form && (
-                <p className="text-sm font-medium text-red-800">
+                <p className="text-sm font-medium text-red-500">
                   {errors.form}
                 </p>
               )}
@@ -330,7 +330,7 @@ export default function Contact() {
                 </p>
               )}
               {status === "error" && (
-                <p className="text-sm font-medium text-red-800">
+                <p className="text-sm font-medium text-red-500">
                   Unable to confirm delivery. Your draft is still here. Please
                   try again.
                 </p>
