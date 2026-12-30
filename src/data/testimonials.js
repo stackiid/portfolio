@@ -10,15 +10,6 @@
 
 const testimonials = [
   {
-    name: "Muhammad Dawood",
-    linkedinEnabled: true,
-    linkedinUrl: "https://www.linkedin.com/in/idavidkhan/",
-    role: "Junior DevOps Engineer",
-    avatar: `${import.meta.env.BASE_URL}assets/images/avatars/muhammad-dawood.webp`,
-    text: "Ubaid is one of the most creative and inspiring designers I have come across in Swabi. Many developers focus only on code, but he understands the importance of clean UI, thoughtful design, and user experience. His creativity and attention to detail make his work stand out.",
-    stars: 5,
-  },
-  {
     name: "Eshal Khan",
     linkedinEnabled: true,
     linkedinUrl: "https://www.linkedin.com/in/eshalkhan7/",
@@ -34,6 +25,15 @@ const testimonials = [
     role: "Chief Business Officer (CBO), Selvinx",
     avatar: `${import.meta.env.BASE_URL}assets/images/avatars/suhair-ahsan.webp`,
     text: "Ubaid is a dedicated developer with a strong technical foundation and a genuine passion for growth. Beyond his skills, he stands out as a helpful and patient person who supports others and handles challenging situations with tolerance and composure. His character and commitment make him someone with great potential.",
+    stars: 5,
+  },
+  {
+    name: "Muhammad Dawood",
+    linkedinEnabled: true,
+    linkedinUrl: "https://www.linkedin.com/in/idavidkhan/",
+    role: "Junior DevOps Engineer",
+    avatar: `${import.meta.env.BASE_URL}assets/images/avatars/muhammad-dawood.webp`,
+    text: "Ubaid is one of the most creative and inspiring designers I have come across in Swabi. Many developers focus only on code, but he understands the importance of clean UI, thoughtful design, and user experience. His creativity and attention to detail make his work stand out.",
     stars: 5,
   },
   {
