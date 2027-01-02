@@ -27,6 +27,25 @@ const projects = [
   },
   {
     id: 2,
+    title: "Chromafold",
+    description:
+      "A browser-based design studio for creating gradients, posters and animations. Customize 5,680 editable designs with your own images, fonts and music, then export artwork, MP4 videos, CSS or React code.",
+    image: img("chromafold.webp"),
+    liveEnabled: true,
+    liveUrl: "https://chromafold-studio.vercel.app/",
+    repoEnabled: true,
+    repoUrl: "https://github.com/stackiid/chromafold",
+    tags: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "WebGL2",
+      "IndexedDB",
+    ],
+  },
+  {
+    id: 3,
     title: "Chat Reconstructor",
     description:
       "A privacy-first tool that reconstructs exported WhatsApp chats from ZIP and TXT files, with media playback, advanced search, analytics, redaction and HD screenshot exports. All chat processing happens locally.",
@@ -38,7 +57,7 @@ const projects = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "JSZip"],
   },
   {
-    id: 3,
+    id: 4,
     title: "AegisKey",
     description:
       "A privacy-first password generator with customizable passwords, passphrases, PINs, batch generation and a real-time strength checker. All generation and analysis happen locally in the browser.",
@@ -57,7 +76,26 @@ const projects = [
     ],
   },
   {
-    id: 4,
+    id: 5,
+    title: "Project Tree Studio",
+    description:
+      "An interactive directory tree generator that turns folders, ZIP archives and pasted paths into annotated project structures. Filter private entries, create shareable snapshots and export in 10 formats. All processing happens locally.",
+    image: img("project-tree-studio.webp"),
+    liveEnabled: true,
+    liveUrl: "https://project-tree-studio.vercel.app/",
+    repoEnabled: true,
+    repoUrl: "https://github.com/stackiid/project-tree-studio",
+    tags: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind CSS",
+      "Web Workers",
+      "zip.js",
+    ],
+  },
+  {
+    id: 6,
     title: "LMS Graduate Tracking",
     description:
       "A dashboard for tracking enrollment, graduation and job placements. Training teams can check whether graduates are still employed after 30, 90 and 180 days and export reports as Excel, CSV or PDF files.",
@@ -76,7 +114,7 @@ const projects = [
     ],
   },
   {
-    id: 5,
+    id: 7,
     title: "Study Station",
     description:
       "A searchable front end for 13 courses, 65 resources and 5 video channels across 8 categories, with scored global search and saved recent searches.",
@@ -95,7 +133,7 @@ const projects = [
     ],
   },
   {
-    id: 6,
+    id: 8,
     title: "StudentHub",
     description:
       "An academic dashboard with per-student profiles, a full CRUD roster and Chart.js analytics. Every metric is derived from raw records and persists in localStorage.",
@@ -107,7 +145,7 @@ const projects = [
     tags: ["React", "Vite", "Tailwind CSS", "Chart.js", "GSAP", "Context API"],
   },
   {
-    id: 7,
+    id: 9,
     title: "Zaheer Abbas Portfolio",
     description:
       "A personal portfolio for a full-stack developer, with a diagonal-split hero, boxed section headings and a validated contact form. All content is data-driven.",
@@ -119,7 +157,7 @@ const projects = [
     tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "GSAP", "Formspree"],
   },
   {
-    id: 8,
+    id: 10,
     title: "Muhammad Dawood Portfolio",
     description:
       "A DevOps engineer's portfolio styled like an ML model card, with YAML-style metadata and key-value section labels. Deployed through a lint, build and publish pipeline.",
@@ -138,7 +176,7 @@ const projects = [
     ],
   },
   {
-    id: 9,
+    id: 11,
     title: "Ludo Royale",
     description:
       "A complete Ludo game with the full international rules, AI opponents, an animated 3D dice, synthesized sound and autosave. Runs entirely in the browser.",
@@ -157,7 +195,7 @@ const projects = [
     ],
   },
   {
-    id: 10,
+    id: 12,
     title: "Cashew",
     description:
       "A calm personal expense tracker with onboarding, 25 currencies, budget status, filtering and spending charts. Data never leaves the browser.",
@@ -176,7 +214,7 @@ const projects = [
     ],
   },
   {
-    id: 11,
+    id: 13,
     title: "Transport Logistic",
     description:
       "A multi-page freight company site covering services, pricing, projects, FAQ and contact, with GSAP scroll reveals, a route animation and a pricing toggle.",
@@ -188,7 +226,7 @@ const projects = [
     tags: ["HTML5", "CSS3", "Tailwind CSS", "JavaScript", "GSAP"],
   },
   {
-    id: 12,
+    id: 14,
     title: "Wildflour Bakehouse",
     description:
       "A landing page for an artisan bakery with a hero, offers, a Today's Special menu and testimonials. The mobile menu is CSS-only, with no JavaScript.",
@@ -200,7 +238,7 @@ const projects = [
     tags: ["HTML5", "CSS3", "Tailwind CSS"],
   },
   {
-    id: 13,
+    id: 15,
     title: "Greenova",
     description:
       "A marketing landing page for a renewable energy company covering solar, wind, storage and consulting. Built with plain HTML and CSS, including the mobile menu.",
@@ -212,7 +250,7 @@ const projects = [
     tags: ["HTML5", "CSS3"],
   },
   {
-    id: 14,
+    id: 16,
     title: "Insight Magazine",
     description:
       "An editorial homepage for a technology magazine with a cover-story hero, a mixed featured grid, a looping news ticker and a sidebar. Static HTML and CSS.",
